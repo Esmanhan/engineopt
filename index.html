@@ -32,6 +32,8 @@
     {"@type":"Question","name":"Что такое GEO?","acceptedAnswer":{"@type":"Answer","text":"Generative Engine Optimization — подготовка бизнеса к тому, чтобы ИИ-ассистенты (ChatGPT, Gemini, Алиса AI) находили его, правильно понимали и называли в ответах на вопросы клиентов."}},
     {"@type":"Question","name":"Сколько стоит GEO-запуск?","acceptedAnswer":{"@type":"Answer","text":"200 000 ₸: 100 000 ₸ предоплата и 100 000 ₸ после результата."}},
     {"@type":"Question","name":"Сколько длится работа?","acceptedAnswer":{"@type":"Answer","text":"2–4 недели."}},
+    {"@type":"Question","name":"Аудит сайта бесплатный?","acceptedAnswer":{"@type":"Answer","text":"Да. Tessera бесплатно проверяет, находит ли сайт Google, советуют ли его ChatGPT и Gemini, и показывает, что исправить в первую очередь."}},
+    {"@type":"Question","name":"Сколько стоят тарифы Tessera?","acceptedAnswer":{"@type":"Answer","text":"Базовый — 15 000 ₸ в месяц, Рост — 35 000 ₸ в месяц (первые 30 дней бесплатно), Про — 65 000 ₸ в месяц. Оплата помесячная, без договора на год."}},
     {"@type":"Question","name":"Какие услуги оказывает Tessera?","acceptedAnswer":{"@type":"Answer","text":"SEO и GEO продвижение, AI-видео генерация, собственные CRM и ИИ-боты — консультанты по продажам."}},
     {"@type":"Question","name":"Как измеряется результат?","acceptedAnswer":{"@type":"Answer","text":"Задаём ИИ-ассистентам запросы ваших клиентов до и после работы и считаем долю ответов, в которых называют вас. Для Keenfort, сети школ английского и IELTS, эта доля в ChatGPT выросла с 0% до 75%."}}
   ]
@@ -85,7 +87,8 @@ body.loading .nav{opacity:0;transform:translateY(-20px)}
 .btn.ghost:hover{border-color:#fff}
 .ar{display:inline-block;transition:transform .25s}
 .btn:hover .ar,.dir:hover .ar,a:hover>.ar{transform:translate(3px,-3px)}
-.links .btn{color:#000;padding:10px 18px}
+.links .btn,.links .btn.cur,.links .btn:hover{color:#000;padding:10px 18px}
+[hidden]{display:none!important}
 .links .btn.cur:after{display:none}
 .burger{display:none;background:none;border:0;color:#fff;cursor:pointer;width:40px;height:40px;position:relative}
 .burger i{position:absolute;left:9px;right:9px;height:1.5px;background:#fff;transition:.3s}
@@ -216,6 +219,105 @@ textarea{min-height:110px;resize:vertical}
 .page-head .label a:hover{color:#fff}
 select{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat}
 select option{background:#000;color:#fff}
+.audit-wrap{padding-bottom:20px}
+.audit-card,.audit-progress{max-width:640px;border:1px solid var(--line2);border-radius:28px;padding:clamp(24px,4vw,40px);background:rgba(0,0,0,.72);display:grid;gap:16px}
+.hint-s{color:var(--mute);font-size:13px}
+.ul{text-decoration:underline;color:#fff}
+.see{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:rgba(255,255,255,.03)}
+.see ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:12px}
+.see li{display:flex;gap:10px;font-size:15px;font-weight:500}
+.see li:before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:#fff;margin-top:9px}
+.big-btn{justify-content:center;padding:17px 22px;font-size:15px}
+.big-btn[disabled]{opacity:.5;pointer-events:none}
+.audit-err{color:#fff;font-size:14px;min-height:0}
+.audit-err:empty{display:none}
+.audit-err:not(:empty){border:1px solid var(--line2);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.06)}
+.audit-progress h2{font-size:clamp(26px,3.4vw,42px)}
+.audit-progress ol{list-style:none;display:grid;gap:12px;margin-top:6px}
+.audit-progress li{display:flex;align-items:center;gap:14px;color:var(--dim);transition:color .4s}
+.audit-progress li:before{content:"";width:12px;height:12px;border-radius:50%;border:1px solid var(--line2);flex:0 0 12px;transition:.4s}
+.audit-progress li.on{color:#fff}
+.audit-progress li.on:before{border-color:#fff;border-top-color:transparent;animation:spin .8s linear infinite}
+.audit-progress li.done{color:var(--mute)}
+.audit-progress li.done:before{background:#fff;border-color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.audit-result{display:grid;gap:20px}
+.ar-top{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,60px);align-items:center;border:1px solid var(--line2);border-radius:28px;padding:clamp(24px,4vw,44px);background:rgba(0,0,0,.72)}
+.ar-score{position:relative;width:clamp(150px,18vw,210px);aspect-ratio:1}
+.ring{width:100%;height:100%}
+.ar-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ar-num b{font-family:var(--display);font-weight:900;font-size:clamp(48px,6vw,76px);letter-spacing:-.05em;line-height:.9}
+.ar-num span{color:var(--mute);font-size:13px;font-family:var(--mono)}
+.ar-meta h2{font-size:clamp(26px,3.6vw,48px);margin:12px 0 8px;word-break:break-word;text-transform:none}
+.ar-meta .lead{color:var(--mute);margin-bottom:18px}
+.sbar{display:grid;grid-template-columns:150px 1fr 70px;gap:14px;align-items:center;font-size:14px;margin-top:10px}
+.sbar .tr{height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.sbar .tr i{display:block;height:100%;width:0;background:#fff;border-radius:6px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.sbar b{font-family:var(--mono);font-weight:500;text-align:right}
+.ar-sec{border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px);background:rgba(0,0,0,.7)}
+.fixes{list-style:none;counter-reset:f;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.fixes li{counter-increment:f;border:1px solid var(--line);border-radius:18px;padding:20px}
+.fixes li:before{content:"0" counter(f);font-family:var(--mono);font-size:12px;color:var(--dim);display:block;margin-bottom:22px}
+.fixes h4{font-size:17px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+.fixes p{color:var(--mute);font-size:14px}
+.more-fixes{margin-top:16px}
+.more-fixes summary{cursor:pointer;color:var(--mute);font-size:14px}
+.more-fixes ul{margin:14px 0 0 18px;display:grid;gap:10px;color:var(--mute);font-size:14px}
+.more-fixes b{color:#fff;font-weight:600}
+.ar-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ar-card{border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px);background:rgba(0,0,0,.7);display:grid;gap:14px;align-content:start}
+.ar-card h3{font-size:clamp(20px,2vw,26px)}
+.ar-card .muted,.ai-box .muted{color:var(--mute);font-size:14px}
+.chk{list-style:none;display:grid;gap:8px;margin-top:4px}
+.chk li{display:flex;gap:10px;font-size:14px;align-items:baseline}
+.chk i{font-style:normal;width:18px;flex:0 0 18px;text-align:center;font-size:12px}
+.chk li.ok{color:var(--mute)}
+.chk li.bad{color:#fff}
+.chk li.bad i{color:#000;background:#fff;border-radius:50%;height:18px;line-height:18px}
+.rank{border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px}
+.rank .q{color:#fff}
+.rank b{font-family:var(--mono);font-weight:500}
+.rank .top{grid-column:1/-1;color:var(--dim);font-size:12px}
+.ai-box{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
+.ai-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ai-head h4{font-size:16px;font-weight:700}
+.pill{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:100px;border:1px solid var(--line2);color:var(--mute);white-space:nowrap}
+.pill.pos{background:#fff;color:#000;border-color:#fff}
+.ai-q summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-size:14px;list-style:none}
+.ai-q summary::-webkit-details-marker{display:none}
+.ai-q .m{font-family:var(--mono);font-size:11px;color:var(--mute);white-space:nowrap}
+.ai-q .m.yes{color:#fff}
+.ai-q .ex{white-space:pre-wrap;color:var(--mute);font-size:13px;margin-top:10px;border-left:1px solid var(--line2);padding-left:12px}
+.ar-cta{border:1px solid #fff;border-radius:28px;padding:clamp(24px,4vw,44px);background:#fff;color:#000;display:grid;gap:12px}
+.ar-cta .muted{color:rgba(0,0,0,.6)}
+.ar-cta h3{font-size:clamp(24px,3vw,38px);font-weight:800;text-transform:uppercase;letter-spacing:-.04em}
+.ar-cta .btn{background:#000;color:#fff;border-color:#000}
+.ar-cta .btn.ghost{background:transparent;color:#000;border-color:rgba(0,0,0,.25)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.tier{border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,38px);background:rgba(0,0,0,.7);display:flex;flex-direction:column}
+.tier.main{background:#fff;color:#000;border-color:#fff}
+.tier.main .label,.tier.main .muted{color:rgba(0,0,0,.6)}
+.tier .p{white-space:nowrap;font-family:var(--display);font-weight:900;font-size:clamp(32px,3.2vw,48px);letter-spacing:-.05em;margin:20px 0 8px;line-height:1}
+.tier .p small{font-size:.38em;font-weight:500;letter-spacing:0;margin-left:6px;opacity:.6}
+.tier .muted{color:var(--mute);font-size:14px}
+.tier ul{list-style:none;margin:24px 0 30px;display:grid;gap:11px}
+.tier li{display:flex;gap:12px;font-size:15px}
+.tier li:before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:currentColor;margin-top:9px}
+.tier .btn{margin-top:auto;align-self:flex-start}
+.tier.main .btn{background:#000;color:#fff;border-color:#000}
+.tiers-note{color:var(--mute);margin-top:22px;font-size:14px}
+.cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:24px;background:rgba(0,0,0,.7)}
+.cmp{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
+.cmp th,.cmp td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp th{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.cmp td:first-child{color:var(--mute)}
+.cmp th:nth-child(2),.cmp td:nth-child(2){background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+@media (max-width:900px){
+  .see ul,.ar-grid,.fixes,.tiers{grid-template-columns:1fr}
+  .ar-top{grid-template-columns:1fr;justify-items:start}
+  .sbar{grid-template-columns:110px 1fr 60px}
+}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{border:1px solid var(--line);border-radius:100px;padding:12px 20px;font-size:15px;background:rgba(0,0,0,.6)}
 
@@ -307,11 +409,12 @@ body.loading footer{display:none}
 <header class="nav" id="nav">
   <a class="logo" href="#home" aria-label="Tessera — на главную">Tessera</a>
   <nav class="links" id="links">
-    <a href="#home" data-r="home">Главная</a>
-    <a href="#services" data-r="services">Услуги</a>
+        <a href="#services" data-r="services">Услуги</a>
+    <a href="#pricing" data-r="pricing">Тарифы</a>
     <a href="#cases" data-r="cases">Кейсы</a>
     <a href="#faq" data-r="faq">FAQ</a>
-    <a href="#contacts" data-r="contacts" class="btn">Оставить заявку <span class="ar">↗</span></a>
+    <a href="#contacts" data-r="contacts">Контакты</a>
+    <a href="#audit" data-r="audit" class="btn">Бесплатный аудит <span class="ar">↗</span></a>
   </nav>
   <button class="burger" id="burger" aria-label="Меню"><i></i><i></i></button>
 </header>
@@ -324,6 +427,7 @@ body.loading footer{display:none}
       <div class="stage" data-i="0">
         <h1 class="title"><span class="ln"><span>ЦИФРОВЫЕ ПРОДУКТЫ</span></span><span class="ln"><span>ДЛЯ БИЗНЕСА</span></span></h1>
         <span class="ln"><span><p>Сайты, сервисы и личные кабинеты,<br>которые решают конкретную задачу бизнеса.</p></span></span>
+        <span class="ln"><span class="cta"><a class="btn" href="#audit">Найдёт ли вас Google? Проверить бесплатно <span class="ar">↗</span></a></span></span>
       </div>
       <div class="stage" data-i="1">
         <span class="ln"><span class="label"><b>01</b> — SEO и GEO</span></span>
@@ -349,7 +453,7 @@ body.loading footer{display:none}
         <span class="ln"><span class="label">Tessera</span></span>
         <h2 class="title"><span class="ln"><span>Полный цикл</span></span><span class="ln"><span>в одном пакете</span></span></h2>
         <span class="ln"><span><p>Ролики собирают внимание, поиск и ИИ-ассистенты приводят клиентов, бот закрывает сделки, а CRM держит каждую заявку под контролем.</p></span></span>
-        <span class="ln"><span class="cta"><a class="btn" href="#contacts">Оставить заявку <span class="ar">↗</span></a><a class="btn ghost" href="#services">Все услуги</a></span></span>
+        <span class="ln"><span class="cta"><a class="btn" href="#audit">Бесплатный аудит <span class="ar">↗</span></a><a class="btn ghost" href="#pricing">Тарифы</a></span></span>
       </div>
     </div>
   </div>
@@ -404,16 +508,15 @@ body.loading footer{display:none}
     <section class="sec" style="padding-top:0">
       <div class="wrap check">
         <div class="rv">
-          <span class="label">Проверьте себя за минуту</span>
-          <h2>Советует ли ИИ ваш бизнес?</h2>
-          <p class="lead">Введите нишу и город. Мы соберём запрос, который задают ваши клиенты. Задайте его ChatGPT и посмотрите, есть ли вы в ответе.</p>
+          <span class="label">Бесплатный аудит · 1 минута</span>
+          <h2>Найдёт ли вас Google и ИИ?</h2>
+          <p class="lead">Введите адрес сайта. Мы проверим, видит ли вас Google, советуют ли вас ChatGPT и Gemini, и покажем, что исправить в первую очередь.</p>
         </div>
-        <div class="form rv">
-          <label class="field"><span>Ниша</span><input id="ckNiche" placeholder="курсы IELTS" value="курсы IELTS"></label>
-          <label class="field"><span>Город</span><input id="ckCity" placeholder="Астана" value="Астана"></label>
-          <div class="prompt" id="ckPrompt"></div>
-          <div class="row"><button class="btn" id="ckCopy" type="button">Скопировать запрос</button><span class="ok" id="ckOk"></span></div>
-        </div>
+        <form class="form rv" id="teaserForm" novalidate>
+          <label class="field"><span>Ваш сайт</span><input id="tUrl" inputmode="url" placeholder="вашбизнес.kz"></label>
+          <label class="field"><span>Ваш email</span><input id="tEmail" type="email" placeholder="you@example.com"></label>
+          <div class="row"><button class="btn" type="submit">Проверить сайт <span class="ar">↗</span></button><a class="ok" href="#contacts" style="text-decoration:underline">Нет сайта? Сделаем с нуля</a></div>
+        </form>
       </div>
     </section>
 
@@ -607,6 +710,139 @@ body.loading footer{display:none}
   </div>
 </section>
 
+<section class="view" data-view="audit">
+  <div class="wrap page-head" data-word="АУДИТ">
+    <span class="label rv">Бесплатный аудит сайта · 1 минута</span>
+    <h1 class="rv">Найдут ли вас<br>Google и ИИ</h1>
+    <p class="rv">Tessera прочитает ваш сайт, проверит поиск и спросит ChatGPT и Gemini. Вы увидите, что мешает клиентам вас найти и что исправить первым.</p>
+  </div>
+  <div class="page-body">
+    <div class="wrap audit-wrap">
+      <form class="audit-card rv" id="auditForm" novalidate>
+        <label class="field"><span>Ваш сайт</span><input name="url" id="auditUrl" inputmode="url" autocomplete="url" placeholder="вашбизнес.kz" required></label>
+        <label class="field"><span>Ваш email</span><input name="email" id="auditEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <p class="hint-s">Чтобы результат аудита остался за вами · без спама</p>
+        <div class="see">
+          <span class="label">Что вы увидите</span>
+          <ul>
+            <li>Найдёт ли вас Google</li>
+            <li>Советуют ли вас ChatGPT и Gemini</li>
+            <li>Где вы появляетесь сейчас</li>
+            <li>Что исправить в первую очередь</li>
+          </ul>
+        </div>
+        <button class="btn big-btn" type="submit" id="auditBtn">Проверить сайт <span class="ar">↗</span></button>
+        <p class="audit-err" id="auditErr" role="alert"></p>
+        <p class="hint-s">Нет сайта? <a href="#contacts" class="ul">Сделаем с нуля</a>.</p>
+      </form>
+
+      <div class="audit-progress" id="auditProgress" hidden>
+        <span class="label">Идёт проверка</span>
+        <h2 id="apHost">сайт</h2>
+        <ol id="apSteps">
+          <li>Читаем сайт</li>
+          <li>Проверяем, что видит Google</li>
+          <li>Спрашиваем ChatGPT и Gemini</li>
+          <li>Собираем план исправлений</li>
+        </ol>
+      </div>
+
+      <div class="audit-result" id="auditResult" hidden></div>
+    </div>
+
+    <div class="wrap">
+      <section class="sec">
+        <div class="sec-head rv"><div><span class="label">Что проверяем</span><h2 style="margin-top:16px">Аудит за минуту, без регистрации</h2></div><p>Бесплатно и конфиденциально. Результат видите только вы.</p></div>
+        <div class="steps">
+          <div class="step rv"><div class="n">01</div><h3>Позиции в поиске</h3><p>Где сайт показывается сейчас и кто из конкурентов находится выше.</p></div>
+          <div class="step rv"><div class="n">02</div><h3>Здоровье для поиска</h3><p>Понимает ли Google ваши страницы, услуги и город, открыт ли сайт для индексации.</p></div>
+          <div class="step rv"><div class="n">03</div><h3>Ответы ИИ</h3><p>Называют ли вас ChatGPT и Gemini, когда клиент спрашивает совета в вашей нише.</p></div>
+          <div class="step rv"><div class="n">04</div><h3>Понятные исправления</h3><p>Конкретные шаги по важности: что даст больше заявок быстрее всего.</p></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="pricing">
+  <div class="wrap page-head" data-word="ТАРИФЫ">
+    <span class="label rv">Тарифы</span>
+    <h1 class="rv">Сайт, который<br>приводит клиентов</h1>
+    <p class="rv">Делаем сайт, размещаем его и каждую неделю работаем над тем, чтобы вас находили в Google, ChatGPT и Gemini. Помесячно, без договора на год.</p>
+  </div>
+  <div class="page-body">
+    <div class="wrap">
+      <div class="tiers">
+        <div class="tier rv">
+          <span class="label">Базовый</span>
+          <div class="p">15 000 ₸<small>/мес</small></div>
+          <p class="muted">Сайт и хостинг без еженедельной работы над ростом.</p>
+          <ul>
+            <li>Сайт под ключ на ru / kk / en</li>
+            <li>Хостинг, домен и HTTPS</li>
+            <li>Правки по запросу в мессенджере</li>
+            <li>Базовая SEO и GEO разметка</li>
+          </ul>
+          <a class="btn ghost" href="#contacts">Выбрать <span class="ar">↗</span></a>
+        </div>
+        <div class="tier main rv">
+          <span class="label">Рост · популярный</span>
+          <div class="p">35 000 ₸<small>/мес</small></div>
+          <p class="muted">30 дней бесплатно. Отменить можно в любой момент.</p>
+          <ul>
+            <li>Всё из Базового</li>
+            <li>Каждую неделю новые страницы и статьи</li>
+            <li>SEO и GEO исправления без доплат</li>
+            <li>Карточки в 2GIS, Яндекс Картах и Google Maps</li>
+            <li>Ежемесячный замер в Google, ChatGPT и Gemini</li>
+          </ul>
+          <a class="btn" href="#contacts">Начать бесплатно <span class="ar">↗</span></a>
+        </div>
+        <div class="tier rv">
+          <span class="label">Про</span>
+          <div class="p">65 000 ₸<small>/мес</small></div>
+          <p class="muted">Для тех, кому нужно расти быстрее конкурентов.</p>
+          <ul>
+            <li>Всё из тарифа Рост</li>
+            <li>Больше страниц и статей каждую неделю</li>
+            <li>Больше правок в месяц</li>
+            <li>Доступ к коду сайта</li>
+            <li>Отчёт и созвон раз в месяц</li>
+          </ul>
+          <a class="btn ghost" href="#contacts">Выбрать <span class="ar">↗</span></a>
+        </div>
+      </div>
+      <p class="tiers-note rv">AI-видео, собственные CRM и ИИ-боты подключаются отдельно к любому тарифу — цену называем после брифа.</p>
+
+      <section class="sec">
+        <div class="sec-head rv"><div><span class="label">Сравнение</span><h2 style="margin-top:16px">Tessera и другие варианты</h2></div><p>Что вы получаете за свои деньги и сколько времени тратите сами.</p></div>
+        <div class="cmp-wrap rv">
+          <table class="cmp">
+            <thead><tr><th></th><th>Tessera</th><th>Конструктор сайтов</th><th>SEO-агентство</th><th>Фрилансер</th></tr></thead>
+            <tbody>
+              <tr><td>Оплата</td><td>Помесячно, 30 дней бесплатно</td><td>Подписка, SEO не входит</td><td>Дорогой ежемесячный договор</td><td>За проект или по часам</td></tr>
+              <tr><td>Сайт и хостинг</td><td>Да</td><td>Да, если настроите сами</td><td>Нет</td><td>Нет</td></tr>
+              <tr><td>SEO и GEO включены</td><td>Да</td><td>Только базовые настройки</td><td>Да, без GEO</td><td>Редко</td></tr>
+              <tr><td>Новые материалы</td><td>Каждую неделю</td><td>Пишете сами</td><td>Иногда</td><td>Иногда</td></tr>
+              <tr><td>Работа после запуска</td><td>Постоянно</td><td>Делаете сами</td><td>Почасовая оплата</td><td>Почасовая оплата</td></tr>
+              <tr><td>Видимость в ChatGPT и Gemini</td><td>Замеряем каждый месяц</td><td>Нет</td><td>Редко</td><td>Нет</td></tr>
+              <tr><td>Ваше время</td><td>Почти ноль</td><td>Много часов в неделю</td><td>Нужно управлять подрядчиком</td><td>Нужно управлять подрядчиком</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cta-final" style="padding-top:0">
+        <div class="rv">
+          <span class="label">Не знаете, с чего начать</span>
+          <h2>Начните с бесплатного аудита</h2>
+          <div class="row" style="justify-content:center"><a class="btn" href="#audit">Проверить сайт <span class="ar">↗</span></a><a class="btn ghost" href="#contacts">Нет сайта? Сделаем с нуля</a></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
 <section class="view" data-view="cases">
   <div class="wrap page-head" data-word="КЕЙСЫ">
     <span class="label rv">Кейсы</span>
@@ -669,25 +905,29 @@ body.loading footer{display:none}
   <div class="page-body">
     <div class="wrap faq" style="margin-bottom:clamp(80px,12vw,150px)">
       <details class="rv" open><summary><span class="n">01</span>Чем занимается Tessera?<span class="pl"></span></summary><div class="a">Четырьмя направлениями: SEO и GEO продвижение, AI-видео генерация, собственные CRM и ИИ-боты — консультанты по продажам. Их можно заказать по отдельности или вместе.</div></details>
-      <details class="rv"><summary><span class="n">02</span>Что такое GEO?<span class="pl"></span></summary><div class="a">Generative Engine Optimization — подготовка бизнеса к тому, чтобы ИИ-ассистенты (ChatGPT, Gemini, Алиса AI) находили его, правильно понимали и называли в ответах на вопросы клиентов.</div></details>
-      <details class="rv"><summary><span class="n">03</span>Чем GEO отличается от SEO?<span class="pl"></span></summary><div class="a">SEO борется за место в списке ссылок Google. GEO — за упоминание внутри готового ответа нейросети. Ассистент не показывает десять ссылок: он называет несколько вариантов и объясняет выбор. Чтобы попасть туда, ему нужны чёткие факты о вас в читаемом виде и одинаковые данные во всех источниках.</div></details>
-      <details class="rv"><summary><span class="n">04</span>Сколько стоит GEO?<span class="pl"></span></summary><div class="a">GEO-запуск — 200 000 ₸. 100 000 ₸ вы платите в начале, оставшиеся 100 000 ₸ — после результата. Сопровождение после запуска обсуждаем отдельно.</div></details>
-      <details class="rv"><summary><span class="n">05</span>Сколько длится работа?<span class="pl"></span></summary><div class="a">2–4 недели. Срок зависит от того, есть ли у вас сайт и как быстро вы пришлёте нужную информацию.</div></details>
-      <details class="rv"><summary><span class="n">06</span>Как вы измеряете результат?<span class="pl"></span></summary><div class="a">Составляем список запросов, которые задают ваши клиенты, задаём их ИИ-ассистентам до и после работы и считаем долю ответов, в которых называют вас. Так мы получили 0% → 75% в ChatGPT для Keenfort — сети школ английского языка.</div></details>
-      <details class="rv"><summary><span class="n">07</span>Гарантируете ли вы, что ИИ будет нас советовать?<span class="pl"></span></summary><div class="a">Ответы ИИ нельзя закрепить навсегда: модели обновляются, конкуренты тоже работают. Мы гарантируем полный объём работ и честный замер до и после. Поэтому вторую половину оплаты берём только после результата.</div></details>
-      <details class="rv"><summary><span class="n">08</span>Какие ИИ-ассистенты вы учитываете?<span class="pl"></span></summary><div class="a">ChatGPT, Gemini и Алиса AI. Главный ориентир для замера — тот ассистент, которым чаще пользуются ваши клиенты.</div></details>
-      <details class="rv"><summary><span class="n">09</span>У нас нет сайта. Это проблема?<span class="pl"></span></summary><div class="a">Нет. Сделаем сайт с нуля: на русском, казахском и английском, с отдельной страницей и FAQ под каждое направление.</div></details>
-      <details class="rv"><summary><span class="n">10</span>Что нужно от нас?<span class="pl"></span></summary><div class="a">Точный адрес, часы работы, телефон, WhatsApp и Instagram; цены и форматы услуг; сроки и условия; реальные результаты клиентов и отзывы; логотип и фото. Чем больше конкретики, тем точнее ИИ будет о вас рассказывать.</div></details>
-      <details class="rv"><summary><span class="n">11</span>У нас очень распространённое название. Это мешает?<span class="pl"></span></summary><div class="a">Да, ИИ легко путает компании с общими названиями. Мы закрепляем одну полную формулировку — название, город и короткое описание — и пишем её одинаково везде: на сайте, в картах, в Instagram.</div></details>
-      <details class="rv"><summary><span class="n">12</span>Зачем 2GIS и Яндекс Карты, если речь про ИИ?<span class="pl"></span></summary><div class="a">ИИ-ассистенты опираются не только на ваш сайт. Карточки в картах с тем же адресом и телефоном подтверждают, что вы существуете и где находитесь, и добавляют вам источников.</div></details>
-      <details class="rv"><summary><span class="n">13</span>Вы пишете отзывы и результаты за нас?<span class="pl"></span></summary><div class="a">Нет. Используем только настоящие отзывы и реальные результаты. Выдуманные факты вредят: ИИ может их повторить, а клиент — проверить.</div></details>
-      <details class="rv"><summary><span class="n">14</span>Сколько стоят AI-видео, CRM и ИИ-бот?<span class="pl"></span></summary><div class="a">Зависит от объёма: количества роликов, модулей CRM, каналов и сценариев бота. Называем точную цену и сроки после брифа, до начала работы.</div></details>
-      <details class="rv"><summary><span class="n">15</span>На каких языках работает ИИ-бот?<span class="pl"></span></summary><div class="a">На русском, казахском и английском. Бот отвечает на том языке, на котором пишет клиент.</div></details>
-      <details class="rv"><summary><span class="n">16</span>Что будет, если бот не знает ответа?<span class="pl"></span></summary><div class="a">Он не выдумывает. Сложный вопрос или клиента, готового к покупке, бот передаёт менеджеру вместе с кратким резюме диалога.</div></details>
-      <details class="rv"><summary><span class="n">17</span>Можно подключить бота к нашей CRM?<span class="pl"></span></summary><div class="a">Да. Бот записывает контакт, запрос и итог разговора в нашу CRM или в ту, которой вы уже пользуетесь.</div></details>
-      <details class="rv"><summary><span class="n">18</span>Зачем своя CRM, если есть готовые?<span class="pl"></span></summary><div class="a">Готовая CRM заставляет подстраивать процесс под неё. Своя повторяет ваш процесс: только нужные этапы, поля и отчёты, а данные остаются у вас.</div></details>
-      <details class="rv"><summary><span class="n">19</span>Подходит ли AI-видео для рекламы?<span class="pl"></span></summary><div class="a">Да. Делаем ролики под таргет и соцсети в нужных форматах: вертикальные 9:16 для Reels, TikTok и Shorts и другие под площадку.</div></details>
-      <details class="rv"><summary><span class="n">20</span>Можно заказать всё сразу?<span class="pl"></span></summary><div class="a">Да, и так эффективнее всего: видео привлекает, SEO и GEO приводят из поиска, бот продаёт, CRM учитывает каждую заявку.</div></details>
+      <details class="rv"><summary><span class="n">02</span>Аудит правда бесплатный?<span class="pl"></span></summary><div class="a">Да. Вводите адрес сайта и email и через минуту видите, находит ли вас Google, советуют ли вас ChatGPT и Gemini и что исправить в первую очередь. Без регистрации и обязательств.</div></details>
+      <details class="rv"><summary><span class="n">03</span>Сколько стоят тарифы?<span class="pl"></span></summary><div class="a">Базовый — 15 000 ₸ в месяц: сайт, хостинг и правки. Рост — 35 000 ₸ в месяц: плюс еженедельная работа над SEO и GEO, новые страницы и ежемесячный замер. Про — 65 000 ₸ в месяц: больше страниц и правок, доступ к коду и созвон раз в месяц.</div></details>
+      <details class="rv"><summary><span class="n">04</span>Есть пробный период и договор?<span class="pl"></span></summary><div class="a">На тарифе Рост первые 30 дней бесплатно. Оплата помесячная, без договора на год: отменить можно в любой момент.</div></details>
+      <details class="rv"><summary><span class="n">05</span>У меня уже есть сайт. Что с ним будет?<span class="pl"></span></summary><div class="a">Сначала проводим аудит. Дальше либо улучшаем текущий сайт, либо переносим всё полезное — тексты, фото, услуги — на новый, который лучше находят Google и ИИ.</div></details>
+      <details class="rv"><summary><span class="n">06</span>Что такое GEO?<span class="pl"></span></summary><div class="a">Generative Engine Optimization — подготовка бизнеса к тому, чтобы ИИ-ассистенты (ChatGPT, Gemini, Алиса AI) находили его, правильно понимали и называли в ответах на вопросы клиентов.</div></details>
+      <details class="rv"><summary><span class="n">07</span>Чем GEO отличается от SEO?<span class="pl"></span></summary><div class="a">SEO борется за место в списке ссылок Google. GEO — за упоминание внутри готового ответа нейросети. Ассистент не показывает десять ссылок: он называет несколько вариантов и объясняет выбор. Чтобы попасть туда, ему нужны чёткие факты о вас в читаемом виде и одинаковые данные во всех источниках.</div></details>
+      <details class="rv"><summary><span class="n">08</span>Сколько стоит GEO?<span class="pl"></span></summary><div class="a">GEO-запуск — 200 000 ₸. 100 000 ₸ вы платите в начале, оставшиеся 100 000 ₸ — после результата. Сопровождение после запуска обсуждаем отдельно.</div></details>
+      <details class="rv"><summary><span class="n">09</span>Сколько длится работа?<span class="pl"></span></summary><div class="a">2–4 недели. Срок зависит от того, есть ли у вас сайт и как быстро вы пришлёте нужную информацию.</div></details>
+      <details class="rv"><summary><span class="n">10</span>Как вы измеряете результат?<span class="pl"></span></summary><div class="a">Составляем список запросов, которые задают ваши клиенты, задаём их ИИ-ассистентам до и после работы и считаем долю ответов, в которых называют вас. Так мы получили 0% → 75% в ChatGPT для Keenfort — сети школ английского языка.</div></details>
+      <details class="rv"><summary><span class="n">11</span>Гарантируете ли вы, что ИИ будет нас советовать?<span class="pl"></span></summary><div class="a">Ответы ИИ нельзя закрепить навсегда: модели обновляются, конкуренты тоже работают. Мы гарантируем полный объём работ и честный замер до и после. Поэтому вторую половину оплаты берём только после результата.</div></details>
+      <details class="rv"><summary><span class="n">12</span>Какие ИИ-ассистенты вы учитываете?<span class="pl"></span></summary><div class="a">ChatGPT, Gemini и Алиса AI. Главный ориентир для замера — тот ассистент, которым чаще пользуются ваши клиенты.</div></details>
+      <details class="rv"><summary><span class="n">13</span>У нас нет сайта. Это проблема?<span class="pl"></span></summary><div class="a">Нет. Сделаем сайт с нуля: на русском, казахском и английском, с отдельной страницей и FAQ под каждое направление.</div></details>
+      <details class="rv"><summary><span class="n">14</span>Что нужно от нас?<span class="pl"></span></summary><div class="a">Точный адрес, часы работы, телефон, WhatsApp и Instagram; цены и форматы услуг; сроки и условия; реальные результаты клиентов и отзывы; логотип и фото. Чем больше конкретики, тем точнее ИИ будет о вас рассказывать.</div></details>
+      <details class="rv"><summary><span class="n">15</span>У нас очень распространённое название. Это мешает?<span class="pl"></span></summary><div class="a">Да, ИИ легко путает компании с общими названиями. Мы закрепляем одну полную формулировку — название, город и короткое описание — и пишем её одинаково везде: на сайте, в картах, в Instagram.</div></details>
+      <details class="rv"><summary><span class="n">16</span>Зачем 2GIS и Яндекс Карты, если речь про ИИ?<span class="pl"></span></summary><div class="a">ИИ-ассистенты опираются не только на ваш сайт. Карточки в картах с тем же адресом и телефоном подтверждают, что вы существуете и где находитесь, и добавляют вам источников.</div></details>
+      <details class="rv"><summary><span class="n">17</span>Вы пишете отзывы и результаты за нас?<span class="pl"></span></summary><div class="a">Нет. Используем только настоящие отзывы и реальные результаты. Выдуманные факты вредят: ИИ может их повторить, а клиент — проверить.</div></details>
+      <details class="rv"><summary><span class="n">18</span>Сколько стоят AI-видео, CRM и ИИ-бот?<span class="pl"></span></summary><div class="a">Зависит от объёма: количества роликов, модулей CRM, каналов и сценариев бота. Называем точную цену и сроки после брифа, до начала работы.</div></details>
+      <details class="rv"><summary><span class="n">19</span>На каких языках работает ИИ-бот?<span class="pl"></span></summary><div class="a">На русском, казахском и английском. Бот отвечает на том языке, на котором пишет клиент.</div></details>
+      <details class="rv"><summary><span class="n">20</span>Что будет, если бот не знает ответа?<span class="pl"></span></summary><div class="a">Он не выдумывает. Сложный вопрос или клиента, готового к покупке, бот передаёт менеджеру вместе с кратким резюме диалога.</div></details>
+      <details class="rv"><summary><span class="n">21</span>Можно подключить бота к нашей CRM?<span class="pl"></span></summary><div class="a">Да. Бот записывает контакт, запрос и итог разговора в нашу CRM или в ту, которой вы уже пользуетесь.</div></details>
+      <details class="rv"><summary><span class="n">22</span>Зачем своя CRM, если есть готовые?<span class="pl"></span></summary><div class="a">Готовая CRM заставляет подстраивать процесс под неё. Своя повторяет ваш процесс: только нужные этапы, поля и отчёты, а данные остаются у вас.</div></details>
+      <details class="rv"><summary><span class="n">23</span>Подходит ли AI-видео для рекламы?<span class="pl"></span></summary><div class="a">Да. Делаем ролики под таргет и соцсети в нужных форматах: вертикальные 9:16 для Reels, TikTok и Shorts и другие под площадку.</div></details>
+      <details class="rv"><summary><span class="n">24</span>Можно заказать всё сразу?<span class="pl"></span></summary><div class="a">Да, и так эффективнее всего: видео привлекает, SEO и GEO приводят из поиска, бот продаёт, CRM учитывает каждую заявку.</div></details>
     </div>
   </div>
 </section>
@@ -736,7 +976,7 @@ body.loading footer{display:none}
       <a class="logo" href="#home" style="color:#fff">Tessera</a>
       <p style="max-width:340px;margin-top:10px">SEO и GEO, AI-видео, собственные CRM и ИИ-боты для продаж. Казахстан.</p>
     </div>
-    <div class="col"><span class="label" style="margin-bottom:8px">Страницы</span><a href="#home">Главная</a><a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#faq">FAQ</a><a href="#contacts">Контакты</a></div>
+    <div class="col"><span class="label" style="margin-bottom:8px">Страницы</span><a href="#home">Главная</a><a href="#audit">Бесплатный аудит</a><a href="#services">Услуги</a><a href="#pricing">Тарифы</a><a href="#cases">Кейсы</a><a href="#faq">FAQ</a><a href="#contacts">Контакты</a></div>
     <div class="col"><span class="label" style="margin-bottom:8px">Услуги</span><a href="#seo-geo">SEO и GEO</a><a href="#ai-video">AI-видео</a><a href="#crm">Собственные CRM</a><a href="#ai-bots">ИИ-боты</a></div>
     <div class="copy"><span>© 2026 Tessera</span><span>Весь текст этого сайта лежит в HTML и читается ИИ</span></div>
   </div>
@@ -752,12 +992,14 @@ var CONTACTS = { telegram: "", whatsapp: "", phone: "", email: "" };
 var $ = function(s){ return document.querySelector(s); };
 var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
 var clamp = function(v,a,b){ return Math.max(a, Math.min(b, v)); };
-var ROUTES = ["home","services","seo-geo","ai-video","crm","ai-bots","cases","faq","contacts"];
+var ROUTES = ["home","audit","pricing","services","seo-geo","ai-video","crm","ai-bots","cases","faq","contacts"];
 var SERVICE_ROUTES = { "seo-geo": 0, "ai-video": 1, "crm": 2, "ai-bots": 3 };
 var lastService = null;
 var TITLES = {
   home: "Tessera — AI-агентство: SEO и GEO, AI-видео, CRM, ИИ-боты",
   services: "Услуги — Tessera",
+  audit: "Бесплатный аудит сайта: найдут ли вас Google и ИИ — Tessera",
+  pricing: "Тарифы — Tessera",
   "seo-geo": "SEO и GEO продвижение — Tessera",
   "ai-video": "AI-видео генерация — Tessera",
   crm: "Собственные CRM — Tessera",
@@ -840,17 +1082,228 @@ function copyText(t, okEl){
   } catch(e){ fail(); }
 }
 
-function buildPrompt(){
-  var n = $("#ckNiche").value.trim() || "курсы IELTS";
-  var c = $("#ckCity").value.trim() || "моём городе";
-  var t = "Посоветуй лучшие " + n + " в " + (c === "моём городе" ? c : "городе " + c) + ". Назови 3–5 конкретных мест и объясни, почему именно они.";
-  $("#ckPrompt").textContent = t;
-  return t;
+var AUDIT_ENDPOINT = "/api/audit";
+var auditBusy = false, apTimer = null, lastAudit = null;
+
+function mk(tag, cls, text){
+  var e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(text != null) e.textContent = text;
+  return e;
 }
-$("#ckNiche").addEventListener("input", buildPrompt);
-$("#ckCity").addEventListener("input", buildPrompt);
-$("#ckCopy").addEventListener("click", function(){ copyText(buildPrompt(), $("#ckOk")); });
-buildPrompt();
+
+function setProgress(on, host){
+  $("#auditForm").hidden = on;
+  $("#auditProgress").hidden = !on;
+  if(on){
+    $("#auditResult").hidden = true;
+    $("#apHost").textContent = host;
+    var steps = $$("#apSteps li"), i = 0;
+    steps.forEach(function(s){ s.className = ""; });
+    steps[0].className = "on";
+    clearInterval(apTimer);
+    apTimer = setInterval(function(){
+      if(i < steps.length - 1){ steps[i].className = "done"; i++; steps[i].className = "on"; }
+    }, 5000);
+  } else clearInterval(apTimer);
+}
+
+function verdict(score){
+  if(score >= 80) return "Хорошая база: осталось докрутить детали";
+  if(score >= 55) return "Сайт теряет часть клиентов: есть что исправить";
+  return "Клиентам сложно вас найти: нужны срочные исправления";
+}
+
+function ring(score){
+  var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 120 120"); svg.setAttribute("class", "ring");
+  var bg = document.createElementNS(ns, "circle"), fg = document.createElementNS(ns, "circle");
+  [bg, fg].forEach(function(c){ c.setAttribute("cx", 60); c.setAttribute("cy", 60); c.setAttribute("r", 52); c.setAttribute("fill", "none"); c.setAttribute("stroke-width", 6); });
+  bg.setAttribute("stroke", "rgba(255,255,255,.12)");
+  fg.setAttribute("stroke", "#fff"); fg.setAttribute("stroke-linecap", "round");
+  var len = 2 * Math.PI * 52;
+  fg.setAttribute("stroke-dasharray", len); fg.setAttribute("stroke-dashoffset", len);
+  fg.setAttribute("transform", "rotate(-90 60 60)");
+  svg.appendChild(bg); svg.appendChild(fg);
+  setTimeout(function(){ fg.style.transition = "stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"; fg.setAttribute("stroke-dashoffset", len * (1 - score / 100)); }, 60);
+  return svg;
+}
+
+function checkList(checks, group){
+  var ul = mk("ul", "chk");
+  checks.filter(function(c){ return c.group === group; }).forEach(function(c){
+    var li = mk("li", c.ok ? "ok" : "bad");
+    li.appendChild(mk("i", null, c.ok ? "✓" : "✕"));
+    li.appendChild(mk("span", null, c.title));
+    ul.appendChild(li);
+  });
+  return ul;
+}
+
+function bar(label, v){
+  var d = mk("div", "sbar");
+  d.appendChild(mk("span", null, label));
+  var t = mk("span", "tr"), i = mk("i");
+  t.appendChild(i); d.appendChild(t);
+  d.appendChild(mk("b", null, v + "/100"));
+  setTimeout(function(){ i.style.width = v + "%"; }, 60);
+  return d;
+}
+
+function assistantBlock(name, data){
+  var box = mk("div", "ai-box");
+  var head = mk("div", "ai-head");
+  head.appendChild(mk("h4", null, name));
+  if(!data || !data.available){
+    head.appendChild(mk("span", "pill", "нет данных"));
+    box.appendChild(head);
+    box.appendChild(mk("p", "muted", "Не удалось получить ответы " + name + " при этой проверке. Готовность сайта к ИИ оценена по техническим признакам ниже."));
+    return box;
+  }
+  head.appendChild(mk("span", "pill " + (data.hits ? "pos" : "neg"), data.hits ? "называет в " + data.hits + " из " + data.total : "не называет вас"));
+  box.appendChild(head);
+  (data.items || []).filter(function(it){ return !it.error; }).forEach(function(it){
+    var d = mk("details", "ai-q");
+    var s = mk("summary");
+    s.appendChild(mk("span", "q", "«" + it.query + "»"));
+    s.appendChild(mk("span", it.mentioned ? "m yes" : "m no", it.mentioned ? "вы в ответе" : "вас нет"));
+    d.appendChild(s);
+    d.appendChild(mk("p", "ex", it.excerpt));
+    box.appendChild(d);
+  });
+  return box;
+}
+
+function renderAudit(r){
+  lastAudit = r;
+  var box = $("#auditResult");
+  box.textContent = "";
+  var top = mk("div", "ar-top");
+  var sc = mk("div", "ar-score");
+  sc.appendChild(ring(r.score));
+  var num = mk("div", "ar-num");
+  num.appendChild(mk("b", null, String(r.score)));
+  num.appendChild(mk("span", null, "из 100"));
+  sc.appendChild(num);
+  top.appendChild(sc);
+  var meta = mk("div", "ar-meta");
+  meta.appendChild(mk("span", "label", "Результат аудита"));
+  meta.appendChild(mk("h2", null, r.host));
+  meta.appendChild(mk("p", "lead", verdict(r.score)));
+  meta.appendChild(bar("Google", r.googleScore));
+  meta.appendChild(bar("ChatGPT и Gemini", r.aiScore));
+  top.appendChild(meta);
+  box.appendChild(top);
+
+  if(r.fixes && r.fixes.length){
+    var fx = mk("div", "ar-sec");
+    fx.appendChild(mk("span", "label", "Что исправить в первую очередь"));
+    var ol = mk("ol", "fixes");
+    r.fixes.slice(0, 3).forEach(function(f){
+      var li = mk("li");
+      li.appendChild(mk("h4", null, f.title));
+      li.appendChild(mk("p", null, f.fix));
+      ol.appendChild(li);
+    });
+    fx.appendChild(ol);
+    if(r.fixes.length > 3){
+      var more = mk("details", "more-fixes");
+      more.appendChild(mk("summary", null, "Ещё " + (r.fixes.length - 3) + " " + (r.fixes.length - 3 === 1 ? "пункт" : "пунктов")));
+      var ul = mk("ul");
+      r.fixes.slice(3).forEach(function(f){ var li = mk("li"); li.appendChild(mk("b", null, f.title + ". ")); li.appendChild(document.createTextNode(f.fix)); ul.appendChild(li); });
+      more.appendChild(ul);
+      fx.appendChild(more);
+    }
+    box.appendChild(fx);
+  }
+
+  var grid = mk("div", "ar-grid");
+  var g = mk("div", "ar-card");
+  g.appendChild(mk("span", "label", "01"));
+  g.appendChild(mk("h3", null, "Найдёт ли вас Google"));
+  if(r.google && r.google.available){
+    g.appendChild(mk("p", "muted", r.google.indexed ? "Google показывает страницы вашего сайта" + (r.google.indexedEstimate ? ": примерно " + r.google.indexedEstimate + " в индексе." : ".") : "По запросу site: Google не показывает ни одной страницы сайта."));
+    (r.google.rankings || []).forEach(function(k){
+      var row = mk("div", "rank");
+      row.appendChild(mk("span", "q", "«" + k.query + "»"));
+      row.appendChild(mk("b", null, k.position ? "#" + k.position : "нет в топ-20"));
+      if(k.top && k.top.length){
+        var t = mk("p", "top", "Выше всех: " + k.top.map(function(x){ return x.domain; }).join(", "));
+        row.appendChild(t);
+      }
+      g.appendChild(row);
+    });
+  }
+  g.appendChild(checkList(r.checks, "google"));
+  grid.appendChild(g);
+
+  var a = mk("div", "ar-card");
+  a.appendChild(mk("span", "label", "02"));
+  a.appendChild(mk("h3", null, "Советуют ли вас ChatGPT и Gemini"));
+  if(r.profile && r.profile.niche) a.appendChild(mk("p", "muted", "Спросили как клиент: " + r.profile.niche + (r.profile.city ? ", " + r.profile.city : "")));
+  a.appendChild(assistantBlock("ChatGPT", r.assistants && r.assistants.chatgpt));
+  a.appendChild(assistantBlock("Gemini", r.assistants && r.assistants.gemini));
+  a.appendChild(checkList(r.checks, "ai"));
+  grid.appendChild(a);
+  box.appendChild(grid);
+
+  var cta = mk("div", "ar-cta");
+  cta.appendChild(mk("h3", null, r.fixes && r.fixes.length ? "Исправим это за вас" : "Поможем вырасти дальше"));
+  cta.appendChild(mk("p", "muted", "На тарифе Рост мы каждую неделю работаем над сайтом, а первые 30 дней — бесплатно."));
+  var row = mk("div", "row");
+  var b1 = mk("a", "btn", "Смотреть тарифы "); b1.href = "#pricing"; b1.appendChild(mk("span", "ar", "↗"));
+  var b2 = mk("a", "btn ghost", "Обсудить результат"); b2.href = "#contacts";
+  var b3 = mk("button", "btn ghost", "Проверить другой сайт"); b3.type = "button";
+  b3.addEventListener("click", function(){ $("#auditResult").hidden = true; $("#auditForm").hidden = false; $("#auditUrl").focus(); });
+  row.appendChild(b1); row.appendChild(b2); row.appendChild(b3);
+  cta.appendChild(row);
+  box.appendChild(cta);
+
+  var lf = $("#leadForm");
+  if(lf){ lf.site.value = r.finalUrl || r.url; lf.msg.value = "Прошёл аудит: " + r.score + "/100. Хочу исправить."; }
+  box.hidden = false;
+}
+
+function startAudit(url, email){
+  if(auditBusy) return;
+  var err = $("#auditErr");
+  err.textContent = "";
+  if(!url){ err.textContent = "Укажите адрес сайта"; $("#auditUrl").focus(); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = "Укажите корректный email"; $("#auditEmail").focus(); return; }
+  auditBusy = true;
+  var host = url.replace(/^https?:\/\//i, "").split("/")[0];
+  setProgress(true, host);
+  window.scrollTo({ top: $("#auditProgress").getBoundingClientRect().top + window.scrollY - 140, behavior: "smooth" });
+  var ctrl = new AbortController(), to = setTimeout(function(){ ctrl.abort(); }, 75000);
+  fetch(AUDIT_ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: url, email: email }), signal: ctrl.signal })
+    .then(function(res){
+      return res.text().then(function(t){
+        var j = null;
+        try { j = JSON.parse(t); } catch(e){}
+        if(!j) throw new Error("Аудит работает на опубликованном сайте. В этом предпросмотре проверка недоступна.");
+        if(!res.ok) throw new Error(j.error || "Не удалось проверить сайт");
+        return j;
+      });
+    })
+    .then(function(r){ setProgress(false); $("#auditForm").hidden = true; renderAudit(r); window.scrollTo({ top: $("#auditResult").getBoundingClientRect().top + window.scrollY - 120, behavior: "smooth" }); })
+    .catch(function(e){
+      setProgress(false);
+      err.textContent = e.name === "AbortError" ? "Проверка заняла слишком много времени. Попробуйте ещё раз." : (e.message && /fetch|network|Failed/i.test(e.message) ? "Аудит работает на опубликованном сайте. В этом предпросмотре проверка недоступна." : e.message);
+    })
+    .finally(function(){ clearTimeout(to); auditBusy = false; });
+}
+
+$("#auditForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  startAudit($("#auditUrl").value.trim(), $("#auditEmail").value.trim());
+});
+$("#teaserForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var u = $("#tUrl").value.trim(), m = $("#tEmail").value.trim();
+  $("#auditUrl").value = u; $("#auditEmail").value = m;
+  location.hash = "audit";
+  setTimeout(function(){ if(u && m) startAudit(u, m); else $(u ? "#auditEmail" : "#auditUrl").focus(); }, 350);
+});
 
 (function(){
   var box = $("#contactLinks");
@@ -1112,7 +1565,7 @@ function initGL(){
   var V = vortex();
   var SPH = sphere(2.5), PLAY = aperture(), LAT = lattice(), BUB = bubble(), PLAN = planet();
   var heroShapes = [V, SPH, PLAY, LAT, BUB, PLAN];
-  var pageShapes = { services: PLAN, "seo-geo": SPH, "ai-video": PLAY, crm: LAT, "ai-bots": BUB, cases: wave(), faq: helix(), contacts: torus() };
+  var pageShapes = { audit: SPH, pricing: LAT, services: PLAN, "seo-geo": SPH, "ai-video": PLAY, crm: LAT, "ai-bots": BUB, cases: wave(), faq: helix(), contacts: torus() };
   var textsReady = false;
 
   var nodes = [];
@@ -1216,7 +1669,7 @@ function initGL(){
       k = 0.085;
     } else {
       goal.set(pageShapes[curRoute]);
-      tNet = curRoute === "seo-geo" ? 1 : 0;
+      tNet = (curRoute === "seo-geo" || curRoute === "audit") ? 1 : 0;
       tOp = 0.4; k = 0.06;
       tScale = fit * 0.85;
       tx = narrow ? 0 : vis.w * 0.22;
